@@ -1,5 +1,33 @@
 ```mermaid```
 
+### Business Rules
+- A borrower may have only one active loan
+- Stock must never become negative
+- Returning an item removes the active loan but does not reduce successful_loans
+- borrower who returns an item may check out another
+(an active loan must be returned before you can check out another)
+
+### Inputs
+- student # (string)
+- Equipment ID (string)
+
+### Processing
+- Validate Input (student #)
+- List Inventory that can be loaned(only)
+- Prompt user for equipment selection
+- Validate Input (Equipment ID)
+- If user has no loans, then remove inventory, else notify user
+  (must return items)
+- List Active Loans
+- List Successful Loans
+
+### Outputs
+- Inventory List
+- Active Loans
+- Successful Loans
+
+
+
 flowchart TD
 A([Start Program]) --> B[Load Starter Inventory Data]
     B --> C{Display Menu}
