@@ -6,9 +6,16 @@ inventory = {
 }
 
 # Borrower student ID -> equipment code
-active_loans = {}
-# Total completed checkouts since startup
+active_loans = {
+    "S101": "L1",
+    "S102": "H1",
+}
+
+# Counter
+# Total completed checkouts since startup of the program
 successful_loans = 0
+
+
 while True:
 # To do (make menu)
     print("Welcome To IT Equipment Loan Center")
@@ -30,8 +37,34 @@ while True:
             if menu_selection == 4:
                 break
             elif menu_selection == 1:
-                print("TO DO: Code for Inventory and loan summary")
+                def view_loans():
+                
+                #print("TO DO: Code for Inventory and loan summary")
+                # def view_loans():
+                #print("ID  Equipment Available")
+                #for key, value in inventory.items():
+                 #   name, availabe = value.values()
+                  #  print("key, name, available")
+                #for key, value in active_loans.items():
+                 #   print(key)                
+
+
             elif menu_selection == 2:
-                print("TO DO: Code For Check out equipment")
+                #print()
+                #TO DO:
+                # ask for student id
+                # check for value input (no spaces, no )
+                # use regular expressions(***FUTURE***)
+                user_id = input("Enter your user ID:")
+                if len(user_id) == 4 and user_id[0].isalpha() and user_id[1:].isdigit():
+                    print("Valid ID format")
+                else:
+                    print("Invalid ID format")
+                
+
             elif menu_selection == 3:
                 print("TO DO: Code for Return Equipment")
+        else:
+            print("Invalid selection. Please enter 1, 2, 3, 4")
+    else:
+        print("Invalid selection. Please enter valid number")
